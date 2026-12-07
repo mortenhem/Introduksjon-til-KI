@@ -34,15 +34,3 @@ def decision_tree_model(X_train, X_test, y_train, y_test, max_depth, random_stat
 	report = classification_report(y_test, y_predict, output_dict=False)
 	
 	return y_predict, report
-	
-	
-
-
-	
-	
-	
-	
-	
-	
-	
-	
