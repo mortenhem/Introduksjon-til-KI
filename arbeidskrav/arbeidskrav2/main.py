@@ -8,8 +8,9 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.metrics import confusion_matrix, ConfusionMatrixDisplay
 from sklearn.tree import DecisionTreeClassifier
-from sklearn.metrics import roc_curve, classification_report
+from sklearn.metrics import classification_report
 from sklearn.svm import SVC
+
 from models import svm_model
 from models import decision_tree_model
 from subplot import create_subplots
@@ -30,7 +31,7 @@ def main():
 	df[invalid_zero_columns] = df[invalid_zero_columns].replace(0, np.nan)
 	
 	# Create subplots
-	create_subplots(df, PATH=PATH)
+	#create_subplots(df, PATH=PATH)
 	
 	columns = list(df)
 	target = columns.pop()
@@ -48,6 +49,9 @@ def main():
 	# Decision tree
 	y_predict_tree, report_tree = decision_tree_model(X_train, X_test, y_train, y_test, max_depth=6, random_state=42)
 	
+	# K nearest neighbors
+	#y_predict_knn, report_knn = K_nearest_neighbors(X_train, X_test, y_train, y_test, n_neighbors=3)
+	
 	# Create confusion matrix SVM
 	cm_SVM = confusion_matrix(y_test, y_predict_SVM)
 	disp_SVM = ConfusionMatrixDisplay(confusion_matrix=cm_SVM)
@@ -62,18 +66,21 @@ def main():
 	plt.title("Decision Tree", fontsize=20)
 	plt.savefig(os.path.join(PATH, "confusion_matrix_tree.png"))
 	
+	#plt.show()
+	
 	# Results
-	print("=======================================================")	
-	print("---------Results Support Vector Classifier-------------")
-	print("=======================================================")
+	print("======================================================")	
+	print("                  Results              ")
+	print("======================================================")	
+	print("---------------Support Vector Classifier--------------")
+	print("======================================================")
 	print(report_SVM)
 	print("======================================================")
-	print("---------Results Decision Tree Classifier-------------")
-	print("=======================================================")
+	print("---------------Decision Tree Classifier---------------")
+	print("======================================================")
 	print(report_tree)
 	print("======================================================")
 	
-	#plt.show()
 	
 if __name__=="__main__":
 	main()
