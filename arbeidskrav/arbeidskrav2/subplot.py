@@ -44,10 +44,4 @@ def create_subplots(df, PATH):
 		plt.tight_layout()
 		plt.savefig(os.path.join(PATH, f"plot_{combinations_counter}.png"))
 		#plt.show()	
-	
-
-
-
-
-
 
